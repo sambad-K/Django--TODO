@@ -1,0 +1,10 @@
+{% extends 'todo/basee.html' %}
+
+{% block content %}
+<h1>Are you sure to delete {{task.title}} ?</h1>
+<form action="{% url 'todo:delete_todo' task.id %}" method="POST">
+    {% csrf_token %}
+    <button type="Submit">Delete</button>
+    <a href="{% url 'todo:todo_list'}">Cancel</a>
+</form>
+{% endblock %}
